@@ -1,0 +1,23 @@
+{
+  "description": "Whitelist of allowed PowerShell command patterns for JARVIS 2.0. Each entry is a Python-compatible regex (case-insensitive). Only commands matching at least one pattern will be executed.",
+  "allowed_patterns": [
+    "^Start-Process\\s+.+",
+    "^Stop-Process\\s+.*-Name\\s+.+",
+    "^Stop-Computer\\s+(-Force)?",
+    "^Restart-Computer\\s+(-Force)?",
+    "^Get-ChildItem\\s+.*-Recurse.*-Filter\\s+.+",
+    "^Get-ChildItem\\s+.*-Filter\\s+.+",
+    "^\\(New-Object\\s+-ComObject\\s+WScript\\.Shell\\)\\.SendKeys\\(\\[char\\]",
+    "^Set-AudioDevice",
+    "^Get-AudioDevice",
+    "^\\[Audio\\]",
+    "^\\[System\\.Media\\.SoundPlayer\\]",
+    "^Add-Type\\s+-TypeDefinition.*audio",
+    "^nircmd\\.exe\\s+.*setsysvolume",
+    "^nircmd\\.exe\\s+.*mutesysvolume",
+    "^\\$wshell\\s*=.*WScript\\.Shell.*SendKeys",
+    "^Invoke-Item\\s+.+",
+    "^explorer\\.exe\\s+.+",
+    "^Get-Process\\s+.+"
+  ]
+}

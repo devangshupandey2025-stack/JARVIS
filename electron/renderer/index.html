@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JARVIS 2.0</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Circular floating widget -->
+  <div id="widget" class="widget idle" title="Click to start listening">
+    <!-- Outer glow ring -->
+    <div class="glow-ring"></div>
+    <!-- Inner circle -->
+    <div class="inner-circle">
+      <span id="status-icon">J</span>
+    </div>
+    <!-- Tiny status label -->
+    <div id="status-label" class="status-label">IDLE</div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

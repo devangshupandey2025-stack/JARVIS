@@ -1,0 +1,209 @@
+/* ================================================================
+   style.css — JARVIS 2.0 Floating Widget Styles
+   ================================================================ */
+
+/* Reset & base */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 120px;
+  height: 120px;
+  overflow: hidden;
+  background: transparent;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  -webkit-app-region: drag;          /* make entire widget draggable */
+  user-select: none;
+}
+
+/* ── Widget container ────────────────────────────────────────── */
+.widget {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-app-region: drag;
+}
+
+/* ── Glow ring (outer pulse) ─────────────────────────────────── */
+.glow-ring {
+  position: absolute;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 195, 255, 0.3);
+  transition: all 0.4s ease;
+}
+
+/* ── Inner circle ────────────────────────────────────────────── */
+.inner-circle {
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%,
+    #0d47a1 0%,
+    #01579b 40%,
+    #002f6c 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 0 15px rgba(0, 195, 255, 0.4),
+    inset 0 0 20px rgba(0, 0, 0, 0.3);
+  transition: all 0.4s ease;
+  -webkit-app-region: no-drag;       /* allow clicking the button */
+}
+
+#status-icon {
+  font-size: 32px;
+  font-weight: 700;
+  color: #e0f7fa;
+  text-shadow: 0 0 8px rgba(0, 195, 255, 0.8);
+  letter-spacing: 1px;
+}
+
+/* ── Status label ────────────────────────────────────────────── */
+.status-label {
+  position: absolute;
+  bottom: 2px;
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: rgba(0, 195, 255, 0.7);
+}
+
+/* ================================================================
+   State: IDLE
+   ================================================================ */
+.widget.idle .glow-ring {
+  border-color: rgba(0, 195, 255, 0.25);
+  animation: none;
+}
+
+.widget.idle .inner-circle {
+  box-shadow:
+    0 0 15px rgba(0, 195, 255, 0.3),
+    inset 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+/* ================================================================
+   State: LISTENING — glowing pulse animation
+   ================================================================ */
+.widget.listening .glow-ring {
+  border-color: rgba(0, 230, 118, 0.7);
+  animation: pulse-ring 1.5s ease-in-out infinite;
+}
+
+.widget.listening .inner-circle {
+  background: radial-gradient(circle at 35% 35%,
+    #1b5e20 0%,
+    #2e7d32 40%,
+    #004d40 100%);
+  box-shadow:
+    0 0 30px rgba(0, 230, 118, 0.6),
+    inset 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+.widget.listening #status-icon {
+  color: #a5d6a7;
+  text-shadow: 0 0 12px rgba(0, 230, 118, 0.9);
+}
+
+.widget.listening .status-label {
+  color: rgba(0, 230, 118, 0.9);
+}
+
+/* ================================================================
+   State: PROCESSING
+   ================================================================ */
+.widget.processing .glow-ring {
+  border-color: rgba(255, 193, 7, 0.7);
+  animation: spin-ring 1s linear infinite;
+}
+
+.widget.processing .inner-circle {
+  background: radial-gradient(circle at 35% 35%,
+    #e65100 0%,
+    #bf360c 40%,
+    #4e342e 100%);
+  box-shadow:
+    0 0 25px rgba(255, 193, 7, 0.5),
+    inset 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.widget.processing #status-icon {
+  color: #ffe082;
+  text-shadow: 0 0 10px rgba(255, 193, 7, 0.9);
+  animation: icon-blink 0.6s ease-in-out infinite;
+}
+
+.widget.processing .status-label {
+  color: rgba(255, 193, 7, 0.9);
+}
+
+/* ================================================================
+   State: ERROR
+   ================================================================ */
+.widget.error .glow-ring {
+  border-color: rgba(244, 67, 54, 0.7);
+  animation: pulse-ring 0.6s ease-in-out 3;
+}
+
+.widget.error .inner-circle {
+  background: radial-gradient(circle at 35% 35%,
+    #b71c1c 0%,
+    #c62828 40%,
+    #3e2723 100%);
+  box-shadow:
+    0 0 25px rgba(244, 67, 54, 0.5),
+    inset 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.widget.error #status-icon {
+  color: #ef9a9a;
+}
+
+.widget.error .status-label {
+  color: rgba(244, 67, 54, 0.9);
+}
+
+/* ================================================================
+   State: SUCCESS
+   ================================================================ */
+.widget.success .glow-ring {
+  border-color: rgba(0, 230, 118, 0.9);
+  animation: none;
+}
+
+.widget.success .inner-circle {
+  box-shadow:
+    0 0 35px rgba(0, 230, 118, 0.7),
+    inset 0 0 20px rgba(0, 0, 0, 0.2);
+}
+
+/* ================================================================
+   Keyframes
+   ================================================================ */
+@keyframes pulse-ring {
+  0%   { transform: scale(1);    opacity: 1;   }
+  50%  { transform: scale(1.12); opacity: 0.6; }
+  100% { transform: scale(1);    opacity: 1;   }
+}
+
+@keyframes spin-ring {
+  0%   { transform: rotate(0deg);   }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes icon-blink {
+  0%, 100% { opacity: 1;   }
+  50%      { opacity: 0.4; }
+}
